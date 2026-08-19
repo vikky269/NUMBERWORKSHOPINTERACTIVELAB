@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Number Workshop — Year 4 to Year 5 Maths Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#141B34;          /* deep indigo ink */
+  --ink-soft:#2C3663;
+  --paper:#FFF7EC;        /* warm workshop paper */
+  --panel:#FFFFFF;
+  --mango:#FF9E1B;        /* accent 1 */
+  --hibiscus:#E04E5C;     /* accent 2 */
+  --lagoon:#0F9B8E;       /* accent 3 */
+  --lime:#4CAF50;
+  --violet:#6C5CE7;
+  --rule:#E4DACB;
+  --shadow:0 6px 0 rgba(20,27,52,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Nunito",Verdana,sans-serif; font-size:17px; line-height:1.55;
+}
+h1,h2,h3,h4,.display{font-family:"Fredoka","Trebuchet MS",sans-serif; font-weight:600; letter-spacing:.2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+
+/* ---------- header ---------- */
+header.top{
+  background:var(--ink); color:#fff; padding:22px 0 18px; position:relative; overflow:hidden;
+}
+header.top::after{
+  content:""; position:absolute; inset:auto 0 0 0; height:8px;
+  background:repeating-linear-gradient(90deg,var(--mango) 0 40px,var(--hibiscus) 40px 80px,var(--lagoon) 80px 120px,var(--violet) 120px 160px);
+}
+.top-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:14px;align-items:center}
+.brand h1{margin:0;font-size:30px;line-height:1.1}
+.brand p{margin:2px 0 0;font-size:14px;color:#B9C2E8}
+.starjar{
+  background:#1E2A52;border:2px solid #35427A;border-radius:16px;padding:8px 14px;
+  display:flex;align-items:center;gap:10px;font-family:"Fredoka",sans-serif;font-size:20px
+}
+.starjar b{font-size:26px;color:var(--mango)}
+.namebox{background:#1E2A52;border:2px solid #35427A;border-radius:16px;padding:8px 12px}
+.namebox input{background:transparent;border:0;color:#fff;font-family:"Nunito";font-size:15px;outline:none;width:150px}
+.namebox label{display:block;font-size:11px;color:#8E9AD0;text-transform:uppercase;letter-spacing:1px}
+
+/* ---------- nav ---------- */
+nav.units{position:sticky;top:0;z-index:40;background:rgba(255,247,236,.96);backdrop-filter:blur(6px);border-bottom:2px solid var(--rule)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:thin}
+.chip{
+  flex:0 0 auto;border:2px solid var(--ink);background:#fff;color:var(--ink);
+  border-radius:999px;padding:8px 16px;font-family:"Fredoka",sans-serif;font-size:15px;cursor:pointer;
+  box-shadow:0 3px 0 var(--ink); transition:transform .12s, background .12s;
+}
+.chip:hover{transform:translateY(-2px)}
+.chip.on{background:var(--ink);color:#fff}
+.chip .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:middle}
+
+/* ---------- unit panels ---------- */
+.unit{display:none;padding:26px 0 60px;animation:rise .35s ease}
+.unit.show{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.unit-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:6px}
+.unit-num{
+  flex:0 0 auto;width:62px;height:62px;border-radius:20px;display:grid;place-items:center;
+  font-family:"Fredoka";font-size:30px;color:#fff;box-shadow:var(--shadow)
+}
+.unit h2{margin:0;font-size:29px}
+.unit .goal{margin:2px 0 0;color:var(--ink-soft);font-size:16px}
+
+.card{background:var(--panel);border:2px solid var(--ink);border-radius:22px;padding:20px 22px;margin:18px 0;box-shadow:var(--shadow)}
+.card h3{margin:0 0 10px;font-size:21px;display:flex;align-items:center;gap:9px}
+.card h4{margin:16px 0 6px;font-size:17px}
+.tagline{font-size:13px;text-transform:uppercase;letter-spacing:1.4px;color:var(--ink-soft);font-family:"Fredoka"}
+
+.mistake{background:#FFF1F2;border-color:var(--hibiscus)}
+.mistake .tagline{color:var(--hibiscus)}
+.fix{background:#EEFBF6;border-color:var(--lagoon)}
+.fix .tagline{color:var(--lagoon)}
+
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.threecol{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:800px){.twocol,.threecol{grid-template-columns:1fr}}
+
+.wrongright{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin-top:10px}
+.box-wrong,.box-right{border-radius:16px;padding:12px 14px;font-family:"Fredoka";font-size:19px;text-align:center}
+.box-wrong{background:#FFE3E6;border:2px dashed var(--hibiscus);color:#8E1F2B}
+.box-right{background:#DFF6E4;border:2px solid var(--lime);color:#1B5E20}
+.arrow{font-size:26px;color:var(--ink-soft)}
+
+/* ---------- buttons & controls ---------- */
+button.btn{
+  font-family:"Fredoka",sans-serif;font-size:16px;border-radius:14px;border:2px solid var(--ink);
+  background:var(--mango);color:var(--ink);padding:10px 18px;cursor:pointer;box-shadow:0 4px 0 var(--ink);
+  transition:transform .1s
+}
+button.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+button.btn.ghost{background:#fff}
+button.btn.teal{background:var(--lagoon);color:#fff}
+button.btn.small{font-size:14px;padding:7px 13px;box-shadow:0 3px 0 var(--ink)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+input[type=number],input[type=text].big{
+  font-family:"Fredoka";font-size:22px;width:150px;padding:8px 12px;border:2px solid var(--ink);border-radius:14px;background:#fff
+}
+input[type=range]{accent-color:var(--violet);width:190px}
+select{font-family:"Nunito";font-size:16px;padding:8px 10px;border:2px solid var(--ink);border-radius:12px;background:#fff}
+
+/* ---------- place value ---------- */
+.pv-table{width:100%;border-collapse:separate;border-spacing:6px}
+.pv-table th{font-family:"Fredoka";font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--ink-soft);padding-bottom:2px}
+.pv-cell{background:#F3F0FF;border:2px solid var(--violet);border-radius:14px;padding:10px 4px;text-align:center;cursor:pointer;transition:.15s}
+.pv-cell:hover{background:#E6E0FF}
+.pv-cell.sel{background:var(--violet);color:#fff;transform:scale(1.06)}
+.pv-digit{font-family:"Fredoka";font-size:34px;line-height:1}
+.pv-worth{font-size:12px;margin-top:3px;opacity:.85}
+.pv-readout{margin-top:12px;font-family:"Fredoka";font-size:20px;background:#FFF3D6;border:2px dashed var(--mango);border-radius:14px;padding:12px}
+
+/* ---------- generic tool box ---------- */
+.tool{background:#FBFAFF;border:2px dashed var(--ink);border-radius:18px;padding:16px;margin-top:12px}
+.stage{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:flex-end;min-height:60px;margin:10px 0}
+.step-line{background:#fff;border-left:6px solid var(--lagoon);border-radius:0 12px 12px 0;padding:10px 14px;margin:8px 0;font-size:16px}
+.step-line b{font-family:"Fredoka"}
+
+/* ---------- column arithmetic ---------- */
+.colsum{font-family:"Fredoka";font-size:34px;letter-spacing:10px;text-align:right;line-height:1.25}
+.colsum .carry{font-size:15px;color:var(--hibiscus);letter-spacing:10px;display:block;height:20px}
+.colsum .bar{border-bottom:4px solid var(--ink);margin:4px 0}
+
+/* ---------- fractions ---------- */
+.fbar{display:flex;height:52px;border:3px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff}
+.fseg{flex:1;border-right:2px solid var(--ink)}
+.fseg:last-child{border-right:0}
+.fseg.on{background:var(--mango)}
+.fseg.on2{background:var(--lagoon)}
+.flabel{font-family:"Fredoka";font-size:22px;margin-bottom:5px}
+
+/* ---------- decimals ---------- */
+.hgrid{display:grid;grid-template-columns:repeat(10,1fr);width:170px;border:3px solid var(--ink);border-radius:8px;overflow:hidden}
+.hcell{aspect-ratio:1;border-right:1px solid #C9C2B4;border-bottom:1px solid #C9C2B4;background:#fff}
+.hcell.on{background:var(--lagoon)}
+
+/* ---------- perimeter / area ---------- */
+.shapegrid{display:grid;gap:0;border:4px solid var(--ink);width:max-content;background:#fff}
+.sq{width:34px;height:34px;border:1px solid #D6CEBF;cursor:pointer}
+.sq.filled{background:#FFD79B}
+.modeflag{display:inline-block;padding:5px 12px;border-radius:999px;font-family:"Fredoka";font-size:14px}
+
+/* ---------- quiz ---------- */
+.quiz{background:#F4F7FF;border:2px solid var(--ink);border-radius:22px;padding:20px 22px;margin-top:22px;box-shadow:var(--shadow)}
+.q{border-bottom:2px dotted var(--rule);padding:14px 0}
+.q:last-of-type{border-bottom:0}
+.q p.qtext{margin:0 0 10px;font-weight:700;font-size:17px}
+.opts{display:flex;flex-wrap:wrap;gap:9px}
+.opt{
+  font-family:"Fredoka";font-size:16px;background:#fff;border:2px solid var(--ink-soft);border-radius:13px;
+  padding:9px 16px;cursor:pointer;transition:.12s
+}
+.opt:hover{background:#EDF1FF}
+.opt.correct{background:var(--lime);color:#fff;border-color:#2E7D32}
+.opt.wrong{background:#FFD9DD;border-color:var(--hibiscus);color:#8E1F2B;text-decoration:line-through}
+.feedback{margin-top:9px;font-size:15px;padding:9px 13px;border-radius:12px;display:none}
+.feedback.good{display:block;background:#DFF6E4;border:2px solid var(--lime)}
+.feedback.bad{display:block;background:#FFF0D9;border:2px solid var(--mango)}
+.score-strip{margin-top:14px;font-family:"Fredoka";font-size:18px;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+
+/* ---------- misc ---------- */
+ul.tick{list-style:none;padding-left:0}
+ul.tick li{padding-left:30px;position:relative;margin:7px 0}
+ul.tick li::before{content:"✔";position:absolute;left:0;color:var(--lagoon);font-weight:800}
+.vocab{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.word{background:#EFEAFF;border:2px solid var(--violet);border-radius:999px;padding:5px 13px;font-family:"Fredoka";font-size:14px}
+.emoji{font-size:1.15em}
+footer.foot{background:var(--ink);color:#B9C2E8;padding:26px 0;text-align:center;font-size:14px}
+.badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.badge{background:#fff;border:2px solid var(--rule);border-radius:14px;padding:8px 12px;font-size:14px;opacity:.45;transition:.2s}
+.badge.earned{opacity:1;border-color:var(--mango);background:#FFF3D6;transform:scale(1.03)}
+.print-note{font-size:13px;color:var(--ink-soft);font-style:italic}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-row">
+    <div class="brand">
+      <svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true">
+        <rect x="2" y="2" width="50" height="50" rx="14" fill="#FF9E1B"/>
+        <text x="27" y="26" font-family="Fredoka,sans-serif" font-size="17" text-anchor="middle" fill="#141B34">123</text>
+        <text x="27" y="43" font-family="Fredoka,sans-serif" font-size="17" text-anchor="middle" fill="#141B34">¾ ·5</text>
+      </svg>
+      <div>
+        <h1>The Number Workshop</h1>
+        <p>Year 4 → Year 5 bridging lab · built from the diagnostic test</p>
+      </div>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center">
+      <div class="namebox"><label for="learner">Learner</label><input id="learner" placeholder="type your name"></div>
+      <div class="starjar"><span class="emoji">⭐</span><b id="stars">0</b><span style="font-size:14px;color:#B9C2E8">stars</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="units"><div class="wrap"><div class="chips" id="chips"></div></div></nav>
+
+<main class="wrap" id="main">
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div><b>The Number Workshop</b> · a 10-week bridging pathway built from one diagnostic test</div>
+    <div style="margin-top:6px">Work through one unit per week. Do the tool first, then the quiz, then the paper worksheet.</div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   UNIT CONTENT
+   ============================================================ */
+const C = {violet:'#6C5CE7', hibiscus:'#E04E5C', mango:'#FF9E1B', lagoon:'#0F9B8E'};
+
+const UNITS = [
+{
+ n:0, key:'pv', colour:C.violet, title:'Place Value Powerhouse', short:'Place value',
+ goal:'Know what every digit is worth — in whole numbers and in decimals. Everything else in this pathway stands on top of this.',
+ mistake:{
+   q:'Q1 — What is the value of the digit 6 in 864,235?',
+   chose:'Chose: 60,000', correct:'Marked correct: 600,000',
+   why:'<b>Important — the marking key is wrong here, not the learner.</b> In 864,235 the 6 sits in the ten-thousands column, so it is worth 60,000. The answer given was mathematically correct. Please fix the key in the Google Form before re-testing, otherwise the score under-reports what he knows.<br><br>Even so, place value is where we start — because <i>every</i> question he did lose (carrying, remainders, decimal size, fraction size) is a place-value idea wearing a different hat.'
+ },
+ teach:`
+  <p>A digit's value depends on <b>where it sits</b>, not on what it looks like. The same digit 6 is worth six different amounts in six different columns.</p>
+  <div class="stage">
+    <svg viewBox="0 0 640 190" style="max-width:100%">
+      <g font-family="Fredoka,sans-serif" text-anchor="middle">
+        <rect x="10" y="20" width="90" height="70" rx="12" fill="#EFEAFF" stroke="#6C5CE7" stroke-width="3"/>
+        <text x="55" y="62" font-size="30" fill="#141B34">6</text>
+        <text x="55" y="110" font-size="13" fill="#2C3663">Hundred</text><text x="55" y="126" font-size="13" fill="#2C3663">thousands</text>
+        <text x="55" y="152" font-size="16" fill="#E04E5C">600,000</text>
+
+        <rect x="110" y="20" width="90" height="70" rx="12" fill="#EFEAFF" stroke="#6C5CE7" stroke-width="3"/>
+        <text x="155" y="62" font-size="30" fill="#141B34">6</text>
+        <text x="155" y="110" font-size="13" fill="#2C3663">Ten</text><text x="155" y="126" font-size="13" fill="#2C3663">thousands</text>
+        <text x="155" y="152" font-size="16" fill="#E04E5C">60,000</text>
+
+        <rect x="210" y="20" width="90" height="70" rx="12" fill="#EFEAFF" stroke="#6C5CE7" stroke-width="3"/>
+        <text x="255" y="62" font-size="30" fill="#141B34">6</text>
+        <text x="255" y="118" font-size="13" fill="#2C3663">Thousands</text>
+        <text x="255" y="152" font-size="16" fill="#E04E5C">6,000</text>
+
+        <rect x="310" y="20" width="90" height="70" rx="12" fill="#EFEAFF" stroke="#6C5CE7" stroke-width="3"/>
+        <text x="355" y="62" font-size="30" fill="#141B34">6</text>
+        <text x="355" y="118" font-size="13" fill="#2C3663">Hundreds</text>
+        <text x="355" y="152" font-size="16" fill="#E04E5C">600</text>
+
+        <rect x="410" y="20" width="90" height="70" rx="12" fill="#EFEAFF" stroke="#6C5CE7" stroke-width="3"/>
+        <text x="455" y="62" font-size="30" fill="#141B34">6</text>
+        <text x="455" y="118" font-size="13" fill="#2C3663">Tens</text>
+        <text x="455" y="152" font-size="16" fill="#E04E5C">60</text>
+
+        <rect x="510" y="20" width="90" height="70" rx="12" fill="#FFF3D6" stroke="#FF9E1B" stroke-width="3"/>
+        <text x="555" y="62" font-size="30" fill="#141B34">6</text>
+        <text x="555" y="118" font-size="13" fill="#2C3663">Ones</text>
+        <text x="555" y="152" font-size="16" fill="#E04E5C">6</text>
+      </g>
+    </svg>
+  </div>
+  <h4>Say it out loud, every time</h4>
+  <p>Point at the digit. Say <i>"this 6 is in the ten-thousands column, so it is worth sixty thousand."</i> Never say "the six." Always say the column.</p>
+  <h4>The 10× staircase <span class="emoji">🪜</span></h4>
+  <p>Step one column <b>left</b> and a digit becomes <b>10 times bigger</b>. Step one column <b>right</b> and it becomes <b>10 times smaller</b>. That single rule runs all the way past the decimal point into tenths and hundredths — which is Unit 5.</p>
+ `,
+ vocab:['digit','column','place value','partition','ten thousands','round','compare'],
+ tool:'toolPV',
+ toolTitle:'Place-value X-ray machine',
+ toolHelp:'Type any number (you can include a decimal point), then tap a digit to X-ray what it is really worth.',
+ quiz:[
+  {t:'What is the value of the digit 7 in 472,916?', o:['7','700','7,000','70,000'], a:3, e:'Count columns from the right: 6 ones, 1 ten, 9 hundreds, 2 thousands, 7 ten-thousands. So 70,000.'},
+  {t:'Which number has a 5 worth 500?', o:['3,051','5,207','8,529','15,000'], a:2, e:'In 8,529 the 5 sits in the hundreds column → 500.'},
+  {t:'864,235 partitioned correctly is…', o:['800,000 + 60,000 + 4,000 + 200 + 30 + 5','800,000 + 600,000 + 4,000 + 200 + 30 + 5','8 + 6 + 4 + 2 + 3 + 5','80,000 + 6,000 + 400 + 20 + 3'], a:0, e:'Each digit keeps its own column value, and they all add back to the original number.'},
+  {t:'Move the digit 4 one column to the LEFT. It becomes…', o:['10 times smaller','the same','10 times bigger','100 times bigger'], a:2, e:'Left = ×10 every single time. That is why carrying works.'}
+ ]
+},
+{
+ n:1, key:'addsub', colour:C.hibiscus, title:'Regrouping: Carry & Exchange', short:'+ and −',
+ goal:'Add and subtract 3–5 digit numbers with confident regrouping, and get the same answer twice.',
+ mistake:{
+   q:'Q13 — A shop has 325 apples and sells 147. How many are left?',
+   chose:'Chose: 182', correct:'Correct: 178',
+   why:'325 − 147 needs <b>two</b> exchanges: one from the tens into the ones, then one from the hundreds into the tens. The answer 182 comes from exchanging once and then subtracting the second column the easy way round. He got Q3 (80,000 − 27,456) right, so the method is in there — it is the <i>double</i> exchange that collapses.'
+ },
+ teach:`
+  <p>Subtraction only ever goes wrong in one place: the moment you need something you do not have. The fix is not a rule to memorise — it is an <b>exchange</b>.</p>
+  <div class="stage">
+    <svg viewBox="0 0 560 170" style="max-width:100%">
+      <g font-family="Fredoka,sans-serif">
+        <rect x="10" y="18" width="160" height="120" rx="14" fill="#FFF1F2" stroke="#E04E5C" stroke-width="3"/>
+        <text x="90" y="45" font-size="15" text-anchor="middle" fill="#8E1F2B">I need 7 ones</text>
+        <text x="90" y="70" font-size="15" text-anchor="middle" fill="#8E1F2B">I only have 5</text>
+        <text x="90" y="112" font-size="34" text-anchor="middle">5 − 7 ✗</text>
+
+        <text x="205" y="88" font-size="30" fill="#2C3663">→</text>
+
+        <rect x="240" y="18" width="180" height="120" rx="14" fill="#FFF3D6" stroke="#FF9E1B" stroke-width="3"/>
+        <text x="330" y="45" font-size="15" text-anchor="middle" fill="#7A4E00">Take 1 ten from next door</text>
+        <text x="330" y="70" font-size="15" text-anchor="middle" fill="#7A4E00">1 ten = 10 ones</text>
+        <text x="330" y="112" font-size="30" text-anchor="middle">15 − 7 = 8</text>
+
+        <text x="450" y="88" font-size="30" fill="#2C3663">→</text>
+
+        <rect x="470" y="40" width="80" height="76" rx="14" fill="#DFF6E4" stroke="#4CAF50" stroke-width="3"/>
+        <text x="510" y="90" font-size="26" text-anchor="middle" fill="#1B5E20">8</text>
+      </g>
+    </svg>
+  </div>
+  <h4>Two rules that stop 90% of the errors</h4>
+  <ul class="tick">
+    <li><b>Never turn the sum upside down.</b> If the top digit is smaller, you exchange — you do not swap and do 7 − 5.</li>
+    <li><b>Cross out and rewrite every time you exchange.</b> The crossing-out is the memory. Doing it "in your head" is exactly where the second exchange gets lost.</li>
+    <li><b>Check by adding back.</b> 178 + 147 should give 325. If it does not, the exchange broke.</li>
+  </ul>
+ `,
+ vocab:['regroup','exchange','carry','borrow','column method','inverse check'],
+ tool:'toolSub',
+ toolTitle:'Exchange machine — step through a subtraction',
+ toolHelp:'Set the two numbers, then press Next step. Watch every exchange happen one column at a time.',
+ quiz:[
+  {t:'325 − 147 =', o:['178','182','188','222'], a:0, e:'Ones: 15−7=8. Tens: after the exchange 11−4=7. Hundreds: 2−1=1. → 178. Check: 178+147=325 ✔'},
+  {t:'Which check proves 604 − 268 = 336 is right?', o:['336 − 268','336 + 268','604 + 268','604 − 336 − 268'], a:1, e:'Add the answer back to the number you took away. 336 + 268 = 604 ✔'},
+  {t:'In 402 − 137, the tens column is 0 − 3. What do you do?', o:['Write 3','Exchange from the hundreds first, then from the tens','Say it is 0','Swap it to 3 − 0'], a:1, e:'A zero cannot lend, so you exchange from the hundreds into the tens first — then the tens can lend to the ones.'},
+  {t:'2,486 + 1,759 =', o:['4,245','3,135','4,145','4,235'], a:0, e:'6+9=15 carry 1 · 8+5+1=14 carry 1 · 4+7+1=12 carry 1 · 2+1+1=4 → 4,245.'}
+ ]
+},
+{
+ n:2, key:'mult', colour:C.mango, title:'Multiplying with Carrying', short:'Multiplying',
+ goal:'Multiply 2- and 3-digit numbers by a 1-digit number without losing the carry.',
+ mistake:{
+   q:'Q4 — What is 48 × 6?',
+   chose:'Chose: 286', correct:'Correct: 288',
+   why:'8 × 6 = 48, so write 8 and carry 4. Then 4 × 6 = 24, <b>plus the carried 4</b> = 28. The answer 286 means the carried 4 was added as a 2, or added before the multiply. The times tables are fine — the <b>carry</b> is the leak. Being 2 away from the right answer is a carrying slip, not a knowledge gap.'
+ },
+ teach:`
+  <p>Before the column method, see the shape of it. 48 × 6 is a rectangle 48 wide and 6 tall — and you are allowed to cut it up.</p>
+  <div class="stage">
+    <svg viewBox="0 0 560 200" style="max-width:100%">
+      <g font-family="Fredoka,sans-serif">
+        <rect x="30" y="40" width="300" height="110" fill="#FFE7C2" stroke="#141B34" stroke-width="3"/>
+        <rect x="330" y="40" width="60" height="110" fill="#FFD08A" stroke="#141B34" stroke-width="3"/>
+        <text x="180" y="30" font-size="18" text-anchor="middle">40</text>
+        <text x="360" y="30" font-size="18" text-anchor="middle">8</text>
+        <text x="16" y="100" font-size="18" text-anchor="middle">6</text>
+        <text x="180" y="105" font-size="26" text-anchor="middle" fill="#141B34">240</text>
+        <text x="360" y="105" font-size="22" text-anchor="middle" fill="#141B34">48</text>
+        <text x="440" y="80" font-size="17" fill="#2C3663">240 + 48</text>
+        <text x="440" y="112" font-size="28" fill="#E04E5C">= 288</text>
+      </g>
+    </svg>
+  </div>
+  <h4>The carry has a home</h4>
+  <p>When you carry, write the little digit <b>above the next column</b> and say what it is: <i>"four tens waiting."</i> Multiply first, <b>then</b> add the waiting digit. Multiply-then-add, never add-then-multiply.</p>
+  <div class="wrongright">
+    <div class="box-wrong">(4 + 4) × 6 = 48 ✗<br><span style="font-size:13px">added the carry too early</span></div>
+    <div class="arrow">vs</div>
+    <div class="box-right">(4 × 6) + 4 = 28 ✔<br><span style="font-size:13px">multiply, then add</span></div>
+  </div>
+ `,
+ vocab:['product','partial product','area model','carry','multiple','factor'],
+ tool:'toolMul',
+ toolTitle:'Area-model splitter',
+ toolHelp:'Pick a 2-digit number and a 1-digit number. The rectangle splits into tens and ones so you can see where every part of the answer comes from.',
+ quiz:[
+  {t:'48 × 6 =', o:['286','288','282','296'], a:1, e:'40×6 = 240 and 8×6 = 48. 240 + 48 = 288.'},
+  {t:'In 37 × 4, you do 7 × 4 = 28. What happens next?', o:['Write 28 and stop','Write 8, carry 2, then 3 × 4 + 2','Write 8, carry 2, then (3 + 2) × 4','Write 2, carry 8'], a:1, e:'Multiply the tens first, then add the carry: 3 × 4 = 12, + 2 = 14 → 148.'},
+  {t:'126 × 3 =', o:['368','378','388','356'], a:1, e:'100×3=300, 20×3=60, 6×3=18 → 378.'},
+  {t:'A quick estimate for 48 × 6 is 50 × 6 = 300. So an answer of 288 is…', o:['far too small','sensible','far too big','impossible'], a:1, e:'Estimating first tells you instantly whether the answer is in the right neighbourhood. 288 sits just under 300 ✔'}
+ ]
+},
+{
+ n:3, key:'div', colour:C.lagoon, title:'Division & the Travelling Remainder', short:'Dividing',
+ goal:'Use short division for 3-digit ÷ 1-digit, carrying the remainder into the next column.',
+ mistake:{
+   q:'Q5 — What is 432 ÷ 8?',
+   chose:'Chose: 52', correct:'Correct: 54',
+   why:'43 ÷ 8 = 5 remainder <b>3</b>. That leftover 3 is worth 3 tens — it must travel across and join the 2, making 32. Then 32 ÷ 8 = 4, giving 54. Choosing 52 means the remainder was dropped and 8 was divided into the 2 alone. Same root cause as Unit 1: a leftover amount that must move columns.'
+ },
+ teach:`
+  <p>Short division is one move repeated: <b>divide, write, carry what is left over into the next column.</b></p>
+  <div class="stage">
+    <svg viewBox="0 0 560 175" style="max-width:100%">
+      <g font-family="Fredoka,sans-serif">
+        <text x="40" y="80" font-size="34">8</text>
+        <path d="M62 48 q16 32 0 62" stroke="#141B34" stroke-width="3" fill="none"/>
+        <line x1="62" y1="48" x2="220" y2="48" stroke="#141B34" stroke-width="3"/>
+        <text x="90" y="82" font-size="34">4</text>
+        <text x="140" y="82" font-size="34">3</text>
+        <text x="190" y="82" font-size="34">2</text>
+        <text x="122" y="66" font-size="16" fill="#E04E5C">³</text>
+        <text x="90" y="40" font-size="30" fill="#0F9B8E">0</text>
+        <text x="140" y="40" font-size="30" fill="#0F9B8E">5</text>
+        <text x="190" y="40" font-size="30" fill="#0F9B8E">4</text>
+        <text x="260" y="45" font-size="15" fill="#2C3663">4 ÷ 8 = 0, carry the 4</text>
+        <text x="260" y="75" font-size="15" fill="#2C3663">43 ÷ 8 = 5 remainder 3 → carry the 3</text>
+        <text x="260" y="105" font-size="15" fill="#2C3663">32 ÷ 8 = 4 exactly</text>
+        <text x="260" y="140" font-size="24" fill="#0F9B8E">432 ÷ 8 = 54</text>
+      </g>
+    </svg>
+  </div>
+  <h4>The remainder is a passenger, not rubbish</h4>
+  <p>A remainder of 3 in the tens column is <b>3 tens = 30</b>. It has not disappeared; it is waiting to be shared out in the next column. Say the carried number out loud as you write it.</p>
+  <h4>Check it in one line</h4>
+  <p>54 × 8 = 432 ✔ Multiplication undoes division. Every division answer should be checked this way — it takes ten seconds and catches every dropped remainder.</p>
+ `,
+ vocab:['divide','quotient','remainder','short division','inverse','share equally'],
+ tool:'toolDiv',
+ toolTitle:'Short-division stepper',
+ toolHelp:'Choose a 3-digit number and a divisor, then step through. The travelling remainder is shown in red.',
+ quiz:[
+  {t:'432 ÷ 8 =', o:['52','54','56','62'], a:1, e:'43 ÷ 8 = 5 r3 → carry the 3 → 32 ÷ 8 = 4. Answer 54, and 54 × 8 = 432 ✔'},
+  {t:'In 275 ÷ 5, you start with 27 ÷ 5 = 5 remainder 2. What travels to the next column?', o:['nothing','the 5','the 2','the 7'], a:2, e:'The remainder 2 joins the next digit 5, making 25. Then 25 ÷ 5 = 5 → 55.'},
+  {t:'196 ÷ 4 =', o:['48','49','46','39'], a:1, e:'19 ÷ 4 = 4 r3 → 36 ÷ 4 = 9 → 49. Check: 49 × 4 = 196 ✔'},
+  {t:'Best way to check that 138 ÷ 6 = 23?', o:['23 + 6','23 × 6','138 × 6','138 + 23'], a:1, e:'23 × 6 = 138 ✔ Multiply the answer by the divisor to get back to the start.'}
+ ]
+},
+{
+ n:4, key:'frac', colour:C.violet, title:'Fractions: Equivalence & Size', short:'Fractions',
+ goal:'Find equivalent fractions and compare fractions by size, not by the look of the digits.',
+ mistake:{
+   q:'Q6 — Which fraction is equivalent to ¾?  ·  Q7 — Which fraction is the greatest?',
+   chose:'Chose: 4/8 … and 5/10', correct:'Correct: 6/8 … and 2/3',
+   why:'Both wrong answers are <b>one half</b>. That is the single most useful clue in the whole test: when a fraction question gets hard, he falls back on a half-looking fraction. Underneath sit two separate gaps — (1) equivalence means multiplying <i>both</i> numbers by the same amount, and (2) a fraction\'s size is decided by the picture it makes, not by whether its digits are big.'
+ },
+ teach:`
+  <p>Every fraction is a picture. Until the picture is automatic, the digits will keep lying to him.</p>
+  <div class="stage" style="flex-direction:column;align-items:stretch;gap:14px">
+    <div>
+      <div class="flabel">¾ — three of four equal parts</div>
+      <div class="fbar"><div class="fseg on"></div><div class="fseg on"></div><div class="fseg on"></div><div class="fseg"></div></div>
+    </div>
+    <div>
+      <div class="flabel">6/8 — cut every piece in half. Same shading, more pieces. <b>Equivalent ✔</b></div>
+      <div class="fbar"><div class="fseg on"></div><div class="fseg on"></div><div class="fseg on"></div><div class="fseg on"></div><div class="fseg on"></div><div class="fseg on"></div><div class="fseg"></div><div class="fseg"></div></div>
+    </div>
+    <div>
+      <div class="flabel">4/8 — that is only a <b>half</b>. Not the same picture ✗</div>
+      <div class="fbar"><div class="fseg on2"></div><div class="fseg on2"></div><div class="fseg on2"></div><div class="fseg on2"></div><div class="fseg"></div><div class="fseg"></div><div class="fseg"></div><div class="fseg"></div></div>
+    </div>
+  </div>
+  <h4>The equivalence rule</h4>
+  <p>Whatever you do to the top, do to the bottom. <b>¾ = (3×2)/(4×2) = 6/8 = (3×3)/(4×3) = 9/12.</b> If the two numbers were multiplied by different amounts, it is not equivalent — it is a different fraction.</p>
+  <h4>Comparing: two safe methods</h4>
+  <ul class="tick">
+    <li><b>Half-check.</b> Is it more or less than a half? 2/3 is more than a half. 3/8 is less. 1/2 and 5/10 <i>are</i> a half. That alone answers Q7.</li>
+    <li><b>Same-bottom.</b> Rewrite both with the same denominator: 1/2 = 3/6 and 2/3 = 4/6, so 2/3 is bigger.</li>
+  </ul>
+ `,
+ vocab:['numerator','denominator','equivalent','simplify','compare','half','number line'],
+ tool:'toolFrac',
+ toolTitle:'Fraction comparer & equivalence machine',
+ toolHelp:'Build two fractions with the sliders. The bars show which is really bigger — and the machine below prints the equivalent family.',
+ quiz:[
+  {t:'Which fraction is equivalent to ¾?', o:['4/8','6/8','3/8','5/10'], a:1, e:'Multiply top and bottom by 2: 3×2=6 and 4×2=8 → 6/8.'},
+  {t:'Which of these is the greatest?', o:['1/2','3/8','2/3','5/10'], a:2, e:'1/2 and 5/10 are both exactly a half. 3/8 is less than a half. 2/3 is more than a half → 2/3 wins.'},
+  {t:'5/10 is the same as…', o:['1/5','1/2','5/100','2/5'], a:1, e:'Divide both by 5: 5÷5=1, 10÷5=2 → 1/2.'},
+  {t:'Which is bigger, 2/5 or 1/2?', o:['2/5','1/2','they are equal','cannot tell'], a:1, e:'Half of 5 is 2.5, so 2/5 is less than a half. 1/2 is bigger. (Or: 2/5 = 4/10 and 1/2 = 5/10.)'}
+ ]
+},
+{
+ n:5, key:'dec', colour:C.hibiscus, title:'Decimals: Longer Is Not Bigger', short:'Decimals',
+ goal:'Read, compare and order decimals by column value, and link them back to fractions.',
+ mistake:{
+   q:'Q8 — Which decimal is the largest? (0.45, 0.54, 0.405, 0.504)',
+   chose:'Chose: 0.504', correct:'Correct: 0.54',
+   why:'0.504 has the most digits, so it <i>looks</i> biggest. This is the classic "longer decimal = bigger number" trap, and it is whole-number thinking leaking into decimals. The truth is decided in the <b>tenths</b> column: 0.54 has 5 tenths, 0.504 has 5 tenths too — so we move to hundredths: 4 hundredths beats 0 hundredths. 0.54 wins.'
+ },
+ teach:`
+  <p>A decimal point is not a full stop between two numbers. It is a marker showing where the <b>ones</b> column ends and the ten-times-smaller columns begin.</p>
+  <div class="stage">
+    <svg viewBox="0 0 560 175" style="max-width:100%">
+      <g font-family="Fredoka,sans-serif" text-anchor="middle">
+        <rect x="60" y="35" width="90" height="60" rx="10" fill="#F1F1F5" stroke="#141B34" stroke-width="3"/>
+        <text x="105" y="72" font-size="26">0</text><text x="105" y="115" font-size="14" fill="#2C3663">ones</text>
+        <circle cx="163" cy="90" r="7" fill="#E04E5C"/>
+        <rect x="176" y="35" width="90" height="60" rx="10" fill="#FFE3E6" stroke="#E04E5C" stroke-width="3"/>
+        <text x="221" y="72" font-size="26">5</text><text x="221" y="115" font-size="14" fill="#2C3663">tenths</text>
+        <rect x="276" y="35" width="90" height="60" rx="10" fill="#FFF3D6" stroke="#FF9E1B" stroke-width="3"/>
+        <text x="321" y="72" font-size="26">4</text><text x="321" y="115" font-size="14" fill="#2C3663">hundredths</text>
+        <rect x="376" y="35" width="90" height="60" rx="10" fill="#EFEAFF" stroke="#6C5CE7" stroke-width="3"/>
+        <text x="421" y="72" font-size="26">0</text><text x="421" y="115" font-size="14" fill="#2C3663">thousandths</text>
+        <text x="263" y="160" font-size="18" fill="#141B34">0.540  —  read it as "five tenths, four hundredths"</text>
+      </g>
+    </svg>
+  </div>
+  <h4>The zero trick that ends the argument</h4>
+  <p>Give every decimal the same number of digits by padding with zeros, then compare like whole numbers:</p>
+  <div class="wrongright">
+    <div class="box-wrong">0.504 &gt; 0.54 ✗<br><span style="font-size:13px">"more digits = bigger"</span></div>
+    <div class="arrow">vs</div>
+    <div class="box-right">0.540 &gt; 0.504 ✔<br><span style="font-size:13px">540 thousandths beats 504</span></div>
+  </div>
+  <h4>Decimals are fractions in disguise</h4>
+  <p>0.5 = 5/10 = ½ · 0.25 = 25/100 = ¼ · 0.75 = 75/100 = ¾. This is why Units 4 and 5 sit next to each other — they are the same idea in two costumes.</p>
+ `,
+ vocab:['decimal point','tenths','hundredths','thousandths','order','equivalent decimal'],
+ tool:'toolDec',
+ toolTitle:'Decimal comparer with hundredths grid',
+ toolHelp:'Type two decimals. The columns line up and the shaded squares show which is genuinely larger.',
+ quiz:[
+  {t:'Which decimal is the largest?', o:['0.45','0.54','0.405','0.504'], a:1, e:'Pad to three digits: 0.450, 0.540, 0.405, 0.504. The largest is 0.540.'},
+  {t:'0.7 is the same as…', o:['0.07','0.70','7.0','0.007'], a:1, e:'Adding a zero on the right of a decimal changes nothing: 7 tenths = 70 hundredths.'},
+  {t:'Put in order, smallest first: 0.3, 0.03, 0.33', o:['0.03, 0.3, 0.33','0.3, 0.03, 0.33','0.33, 0.3, 0.03','0.03, 0.33, 0.3'], a:0, e:'0.03 is 3 hundredths, 0.3 is 30 hundredths, 0.33 is 33 hundredths.'},
+  {t:'0.25 as a fraction is…', o:['1/25','1/4','2/5','1/2'], a:1, e:'0.25 = 25/100, and 25/100 simplifies to 1/4.'}
+ ]
+},
+{
+ n:6, key:'time', colour:C.mango, title:'Time: The Base-60 Machine', short:'Time',
+ goal:'Add and subtract time across the hour, and read timetables.',
+ mistake:{
+   q:'Q10 — A film starts at 2:35 p.m. and lasts 1 hour 40 minutes. When does it end?',
+   chose:'Chose: 4:05 p.m.', correct:'Correct: 4:15 p.m.',
+   why:'35 + 40 = 75 minutes. Because an hour is <b>60</b> minutes, 75 minutes = 1 hour 15 minutes — so the answer is 4:15. Answering 4:05 means 100 was used as the exchange amount instead of 60. Time is the one place where the "10 times" staircase from Unit 0 does not apply, and it needs saying out loud.'
+ },
+ teach:`
+  <p>Everywhere else in maths we exchange in tens. Clocks exchange in <b>sixties</b>. Same skill, different number.</p>
+  <div class="stage">
+    <svg viewBox="0 0 580 150" style="max-width:100%">
+      <line x1="30" y1="90" x2="550" y2="90" stroke="#141B34" stroke-width="3"/>
+      <g font-family="Fredoka,sans-serif" text-anchor="middle">
+        <circle cx="60" cy="90" r="8" fill="#FF9E1B" stroke="#141B34" stroke-width="2"/>
+        <text x="60" y="120" font-size="16">2:35</text>
+        <path d="M60 90 q90 -55 180 0" stroke="#0F9B8E" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+        <text x="150" y="30" font-size="15" fill="#0F9B8E">+ 1 hour</text>
+        <circle cx="240" cy="90" r="8" fill="#fff" stroke="#141B34" stroke-width="2"/>
+        <text x="240" y="120" font-size="16">3:35</text>
+        <path d="M240 90 q60 -45 120 0" stroke="#E04E5C" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+        <text x="300" y="38" font-size="15" fill="#E04E5C">+ 25 min</text>
+        <circle cx="360" cy="90" r="8" fill="#fff" stroke="#141B34" stroke-width="2"/>
+        <text x="360" y="120" font-size="16">4:00</text>
+        <path d="M360 90 q45 -40 90 0" stroke="#E04E5C" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+        <text x="405" y="42" font-size="15" fill="#E04E5C">+ 15 min</text>
+        <circle cx="450" cy="90" r="9" fill="#4CAF50" stroke="#141B34" stroke-width="2"/>
+        <text x="450" y="120" font-size="16" font-weight="700">4:15</text>
+        <text x="510" y="94" font-size="14" fill="#2C3663">25+15</text>
+        <text x="510" y="112" font-size="14" fill="#2C3663">= 40 ✔</text>
+      </g>
+      <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#141B34"/></marker></defs>
+    </svg>
+  </div>
+  <h4>Jump to the next o'clock first</h4>
+  <p>Whole hours first, then jump up to the next o'clock, then the leftovers. It never needs an exchange, so it never goes wrong. 2:35 → 3:35 (1 hour) → 4:00 (25 min) → 4:15 (15 min). Used 25 + 15 = 40 minutes ✔</p>
+  <div class="wrongright">
+    <div class="box-wrong">3:75 → 4:05 ✗<br><span style="font-size:13px">exchanged 70 minutes</span></div>
+    <div class="arrow">vs</div>
+    <div class="box-right">3:75 → 4:15 ✔<br><span style="font-size:13px">75 − 60 = 15</span></div>
+  </div>
+ `,
+ vocab:['a.m.','p.m.','duration','elapsed time','24-hour clock','timetable'],
+ tool:'toolTime',
+ toolTitle:'Elapsed-time jumper',
+ toolHelp:'Set a start time and a duration. The tool shows the jumps to the next o\'clock and the finish time.',
+ quiz:[
+  {t:'A film starts at 2:35 p.m. and lasts 1 h 40 min. It ends at…', o:['3:55 p.m.','4:05 p.m.','4:15 p.m.','4:25 p.m.'], a:2, e:'2:35 → 3:35 → 4:00 (25 min) → 4:15 (15 min more). 25 + 15 = 40 ✔'},
+  {t:'75 minutes is the same as…', o:['1 h 05 min','1 h 15 min','7 h 5 min','1 h 25 min'], a:1, e:'75 − 60 = 15, so 1 hour 15 minutes. An hour is 60, never 100.'},
+  {t:'A bus leaves at 09:50 and takes 35 minutes. It arrives at…', o:['10:15','10:25','10:35','09:85'], a:1, e:'09:50 → 10:00 uses 10 min, 25 min left → 10:25.'},
+  {t:'16:40 in 12-hour time is…', o:['6:40 a.m.','4:40 a.m.','4:40 p.m.','6:40 p.m.'], a:2, e:'16 − 12 = 4, and afternoon means p.m. → 4:40 p.m.'}
+ ]
+},
+{
+ n:7, key:'shape', colour:C.lagoon, title:'Perimeter vs Area', short:'Perimeter & area',
+ goal:'Tell perimeter and area apart, and use the right formula every time.',
+ mistake:{
+   q:'Q11 — Perimeter of a 12 cm × 8 cm rectangle  ·  Q12 — Area of a 9 cm × 6 cm rectangle',
+   chose:'Chose: 20 cm … and 30 cm²', correct:'Correct: 40 cm … and 54 cm²',
+   why:'Look closely — the two answers are swapped and half-remembered. For perimeter he did 12 + 8 = 20 (that is only <i>two</i> sides of four). For area he did 2 × (9 + 6) = 30, which is actually the <b>perimeter</b> formula. So the formulas are stored as loose word-shapes with nothing underneath them. The fix is not more formula drilling — it is going back to the picture: perimeter is a walk, area is a covering.'
+ },
+ teach:`
+  <p>Two completely different questions. One is about the <b>edge</b>, one is about the <b>inside</b>.</p>
+  <div class="twocol">
+    <div>
+      <div class="tagline">Perimeter — the fence</div>
+      <svg viewBox="0 0 260 165" style="max-width:100%">
+        <rect x="30" y="35" width="180" height="100" fill="#fff" stroke="#0F9B8E" stroke-width="7"/>
+        <text x="120" y="25" font-size="15" text-anchor="middle" font-family="Fredoka">12 cm</text>
+        <text x="120" y="153" font-size="15" text-anchor="middle" font-family="Fredoka">12 cm</text>
+        <text x="16" y="90" font-size="15" text-anchor="middle" font-family="Fredoka">8</text>
+        <text x="228" y="90" font-size="15" text-anchor="middle" font-family="Fredoka">8</text>
+        <text x="120" y="92" font-size="17" text-anchor="middle" font-family="Fredoka" fill="#0F9B8E">12+8+12+8 = 40 cm</text>
+      </svg>
+      <p style="font-size:15px">Walk all the way round and come back to where you started. <b>Four</b> sides, not two. Measured in <b>cm</b>.</p>
+    </div>
+    <div>
+      <div class="tagline">Area — the tiles</div>
+      <svg viewBox="0 0 260 165" style="max-width:100%">
+        <g>
+          <rect x="30" y="35" width="180" height="120" fill="#FFE7C2" stroke="#141B34" stroke-width="3"/>
+          <g stroke="#C9A96A" stroke-width="1">
+            <line x1="50" y1="35" x2="50" y2="155"/><line x1="70" y1="35" x2="70" y2="155"/><line x1="90" y1="35" x2="90" y2="155"/>
+            <line x1="110" y1="35" x2="110" y2="155"/><line x1="130" y1="35" x2="130" y2="155"/><line x1="150" y1="35" x2="150" y2="155"/>
+            <line x1="170" y1="35" x2="170" y2="155"/><line x1="190" y1="35" x2="190" y2="155"/>
+            <line x1="30" y1="55" x2="210" y2="55"/><line x1="30" y1="75" x2="210" y2="75"/><line x1="30" y1="95" x2="210" y2="95"/>
+            <line x1="30" y1="115" x2="210" y2="115"/><line x1="30" y1="135" x2="210" y2="135"/>
+          </g>
+          <text x="120" y="25" font-size="15" text-anchor="middle" font-family="Fredoka">9 cm</text>
+          <text x="16" y="100" font-size="15" text-anchor="middle" font-family="Fredoka">6</text>
+          <text x="120" y="102" font-size="17" text-anchor="middle" font-family="Fredoka" fill="#B45309">9 × 6 = 54 cm²</text>
+        </g>
+      </svg>
+      <p style="font-size:15px">Count the squares that cover the inside. <b>Rows × columns</b>. Measured in <b>cm²</b> — the little 2 is the reminder.</p>
+    </div>
+  </div>
+  <h4>The unit tells you which one</h4>
+  <p>If the answer has a small <b>²</b> after it, it must be area. If it does not, it must be perimeter. Before writing anything, he should say: <i>"fence or tiles?"</i></p>
+ `,
+ vocab:['perimeter','area','square centimetre','length','width','compound shape'],
+ tool:'toolShape',
+ toolTitle:'Fence-or-tiles grid',
+ toolHelp:'Drag the sliders to resize the rectangle, then switch between counting the fence and counting the tiles.',
+ quiz:[
+  {t:'A rectangle is 12 cm long and 8 cm wide. Its perimeter is…', o:['20 cm','40 cm','96 cm','48 cm'], a:1, e:'12 + 8 + 12 + 8 = 40 cm. All four sides, not two.'},
+  {t:'A rectangle measures 9 cm by 6 cm. Its area is…', o:['30 cm²','15 cm²','54 cm²','45 cm²'], a:2, e:'9 × 6 = 54 cm². (30 cm would be its perimeter.)'},
+  {t:'An answer written as 36 cm² must be…', o:['a perimeter','an area','a length','a volume'], a:1, e:'The small ² means square units, which only ever measure area.'},
+  {t:'A square has a perimeter of 24 cm. How long is one side?', o:['4 cm','6 cm','8 cm','12 cm'], a:1, e:'A square has 4 equal sides, so 24 ÷ 4 = 6 cm.'}
+ ]
+},
+{
+ n:8, key:'reason', colour:C.violet, title:'Word Problems & Reasoning', short:'Reasoning',
+ goal:'Break a problem into steps and test an answer against every single condition.',
+ mistake:{
+   q:'Q15 — A number is even, greater than 40, less than 50, and a multiple of 6. What is it?',
+   chose:'Chose: 46', correct:'Correct: 42',
+   why:'46 passes three of the four tests: it is even ✔, greater than 40 ✔, less than 50 ✔ — but it is not a multiple of 6 ✗. He stopped checking as soon as most of the conditions fitted. This is a <b>habit</b> problem more than a maths problem, and habits are the fastest thing on this list to fix.'
+ },
+ teach:`
+  <p>Multi-condition problems are won with a tick-list, not with cleverness. Write the conditions down the side, write the options across the top, and tick or cross every single box.</p>
+  <div class="stage">
+    <svg viewBox="0 0 520 190" style="max-width:100%">
+      <g font-family="Fredoka,sans-serif" font-size="15">
+        <rect x="10" y="10" width="500" height="170" rx="12" fill="#fff" stroke="#141B34" stroke-width="3"/>
+        <line x1="10" y1="46" x2="510" y2="46" stroke="#141B34" stroke-width="2"/>
+        <line x1="200" y1="10" x2="200" y2="180" stroke="#141B34" stroke-width="2"/>
+        <text x="20" y="35">Condition</text>
+        <text x="235" y="35">42</text><text x="310" y="35">44</text><text x="385" y="35">46</text><text x="460" y="35">48</text>
+        <text x="20" y="76">even?</text>
+        <text x="235" y="76" fill="#4CAF50">✔</text><text x="310" y="76" fill="#4CAF50">✔</text><text x="385" y="76" fill="#4CAF50">✔</text><text x="460" y="76" fill="#4CAF50">✔</text>
+        <text x="20" y="110">more than 40?</text>
+        <text x="235" y="110" fill="#4CAF50">✔</text><text x="310" y="110" fill="#4CAF50">✔</text><text x="385" y="110" fill="#4CAF50">✔</text><text x="460" y="110" fill="#4CAF50">✔</text>
+        <text x="20" y="144">less than 50?</text>
+        <text x="235" y="144" fill="#4CAF50">✔</text><text x="310" y="144" fill="#4CAF50">✔</text><text x="385" y="144" fill="#4CAF50">✔</text><text x="460" y="144" fill="#4CAF50">✔</text>
+        <text x="20" y="172">multiple of 6?</text>
+        <text x="235" y="172" fill="#4CAF50">✔</text><text x="310" y="172" fill="#E04E5C">✘</text><text x="385" y="172" fill="#E04E5C">✘</text><text x="460" y="172" fill="#4CAF50">✔</text>
+      </g>
+    </svg>
+  </div>
+  <p style="font-size:15px" class="print-note">Note: 48 also passes all four — a well-written question would say "the smallest such number" or drop one option. Spotting that is a Year 5 skill worth praising.</p>
+  <h4>The four-step routine for every word problem</h4>
+  <ul class="tick">
+    <li><b>Read it twice.</b> Once for the story, once for the numbers.</li>
+    <li><b>Underline the question.</b> What exactly is being asked for — and in what unit?</li>
+    <li><b>Estimate first.</b> "About 300 apples left." Now a silly answer cannot survive.</li>
+    <li><b>Check against every condition.</b> Not most of them. All of them.</li>
+  </ul>
+ `,
+ vocab:['multiple','factor','condition','estimate','justify','strategy'],
+ tool:'toolReason',
+ toolTitle:'Condition sieve',
+ toolHelp:'Switch conditions on and off. Only the numbers that survive every switch stay lit.',
+ quiz:[
+  {t:'A number is even, more than 40, less than 50, and a multiple of 6. It is…', o:['42','44','46','50'], a:0, e:'The multiples of 6 near there are 36, 42, 48. Only 42 and 48 sit between 40 and 50, and 42 is the smaller. 46 fails the multiple-of-6 test.'},
+  {t:'A shop has 325 apples and sells 147. Roughly how many are left?', o:['about 100','about 180','about 300','about 470'], a:1, e:'Round to 330 − 150 = 180. Estimating first makes 182 or 178 look sensible and 282 look wrong.'},
+  {t:'Which number is a multiple of both 3 and 4?', o:['14','21','24','26'], a:2, e:'24 = 3 × 8 and 24 = 4 × 6. It must pass both tests, not just one.'},
+  {t:'A pack holds 6 pencils. A class needs 50 pencils. How many packs?', o:['8','8 r2','9','7'], a:2, e:'50 ÷ 6 = 8 remainder 2. Eight packs leaves two pupils with nothing, so you must buy 9. Always ask what the remainder means in the story.'}
+ ]
+}
+];
+</script>
+<script>
+/* ============================================================
+   RENDER
+   ============================================================ */
+const main = document.getElementById('main');
+const chips = document.getElementById('chips');
+let stars = 0;
+const answered = {};   // "unit-q" -> true, so stars are only awarded once
+
+function el(html){ const d=document.createElement('div'); d.innerHTML=html.trim(); return d.firstElementChild; }
+
+UNITS.forEach((u,i)=>{
+  const chip = el(`<button class="chip" data-i="${i}"><span class="dot" style="background:${u.colour}"></span>${u.n}. ${u.short}</button>`);
+  chip.onclick = ()=>showUnit(i);
+  chips.appendChild(chip);
+
+  const panel = el(`
+  <section class="unit" id="unit${i}">
+    <div class="unit-head">
+      <div class="unit-num" style="background:${u.colour}">${u.n}</div>
+      <div><h2>${u.title}</h2><p class="goal">${u.goal}</p></div>
+    </div>
+
+    <div class="card mistake">
+      <div class="tagline">What the diagnostic showed</div>
+      <h3>${u.mistake.q}</h3>
+      <div class="wrongright">
+        <div class="box-wrong">${u.mistake.chose}</div>
+        <div class="arrow">→</div>
+        <div class="box-right">${u.mistake.correct}</div>
+      </div>
+      <h4>Why it happened</h4>
+      <p>${u.mistake.why}</p>
+    </div>
+
+    <div class="card fix">
+      <div class="tagline">Teach it like this</div>
+      ${u.teach}
+      <h4>Words to use</h4>
+      <div class="vocab">${u.vocab.map(w=>`<span class="word">${w}</span>`).join('')}</div>
+    </div>
+
+    <div class="card">
+      <div class="tagline">Play with it</div>
+      <h3><span class="emoji">🧰</span> ${u.toolTitle}</h3>
+      <p style="font-size:15px;margin:0">${u.toolHelp}</p>
+      <div class="tool" id="${u.tool}"></div>
+    </div>
+
+    <div class="quiz" id="quiz${i}">
+      <div class="tagline">Check yourself</div>
+      <h3><span class="emoji">🎯</span> ${u.title} — 4 questions</h3>
+      ${u.quiz.map((q,qi)=>`
+        <div class="q">
+          <p class="qtext">${qi+1}. ${q.t}</p>
+          <div class="opts">${q.o.map((o,oi)=>`<button class="opt" data-u="${i}" data-q="${qi}" data-o="${oi}">${o}</button>`).join('')}</div>
+          <div class="feedback" id="fb-${i}-${qi}"></div>
+        </div>`).join('')}
+      <div class="score-strip">
+        <span>Unit ${u.n} score: <b id="sc-${i}">0</b> / ${u.quiz.length}</span>
+        <span id="msg-${i}" style="font-size:15px;color:#2C3663">Answer all four to earn a badge.</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="tagline">Badges</div>
+      <div class="badge-row" id="badges${i}">
+        <span class="badge" id="b-${i}-a">🥉 Had a go</span>
+        <span class="badge" id="b-${i}-b">🥈 3 out of 4</span>
+        <span class="badge" id="b-${i}-c">🥇 Full marks</span>
+      </div>
+    </div>
+  </section>`);
+  main.appendChild(panel);
+});
+
+function showUnit(i){
+  document.querySelectorAll('.unit').forEach(p=>p.classList.remove('show'));
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  document.getElementById('unit'+i).classList.add('show');
+  chips.children[i].classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* quiz handling */
+document.addEventListener('click', e=>{
+  const b = e.target.closest('.opt'); if(!b) return;
+  const ui=+b.dataset.u, qi=+b.dataset.q, oi=+b.dataset.o;
+  const key = ui+'-'+qi; if(answered[key]) return;
+  const q = UNITS[ui].quiz[qi];
+  const row = b.parentElement;
+  row.querySelectorAll('.opt').forEach(x=>{ if(+x.dataset.o===q.a) x.classList.add('correct'); });
+  const fb = document.getElementById('fb-'+ui+'-'+qi);
+  if(oi===q.a){
+    fb.className='feedback good'; fb.innerHTML='<b>Yes! </b>'+q.e;
+    stars++; document.getElementById('stars').textContent=stars;
+    bump(ui,1);
+  } else {
+    b.classList.add('wrong');
+    fb.className='feedback bad'; fb.innerHTML='<b>Not this time. </b>'+q.e;
+    bump(ui,0);
+  }
+  answered[key]=true;
+});
+
+const unitScore={}, unitDone={};
+function bump(ui,correct){
+  unitScore[ui]=(unitScore[ui]||0)+correct;
+  unitDone[ui]=(unitDone[ui]||0)+1;
+  document.getElementById('sc-'+ui).textContent=unitScore[ui];
+  const total=UNITS[ui].quiz.length, s=unitScore[ui], d=unitDone[ui];
+  document.getElementById('b-'+ui+'-a').classList.add('earned');
+  if(s>=3) document.getElementById('b-'+ui+'-b').classList.add('earned');
+  if(s===total && d===total) document.getElementById('b-'+ui+'-c').classList.add('earned');
+  const msg=document.getElementById('msg-'+ui);
+  if(d===total){
+    const name=document.getElementById('learner').value.trim();
+    msg.textContent = s===total ? `Perfect, ${name||'champion'}! Move on to the worksheet.`
+      : s>=3 ? 'Very close — read the note on the one you missed, then try the worksheet.'
+      : 'Go back to the tool above and play with it once more before the worksheet.';
+  }
+}
+
+/* ============================================================
+   TOOL 0 — place-value X-ray
+   ============================================================ */
+(function(){
+  const host=document.getElementById('toolPV');
+  host.innerHTML=`<div class="controls">
+      <label style="font-family:Fredoka">Number:</label>
+      <input type="text" class="big" id="pvIn" value="864235" maxlength="12">
+      <button class="btn small ghost" data-pv="472916">472,916</button>
+      <button class="btn small ghost" data-pv="3.masked">try 3.47</button>
+      <button class="btn small ghost" data-pv="1000000">1,000,000</button>
+    </div>
+    <div id="pvGrid"></div>
+    <div class="pv-readout" id="pvOut">Tap a digit above.</div>`;
+  const names=['ones','tens','hundreds','thousands','ten thousands','hundred thousands','millions','ten millions'];
+  const dnames=['tenths','hundredths','thousandths'];
+  function draw(){
+    let raw=document.getElementById('pvIn').value.replace(/[^0-9.]/g,'');
+    if(!raw){raw='0';}
+    const [ip,dp='']=raw.split('.');
+    const cells=[];
+    ip.split('').forEach((d,idx)=>{
+      const pos=ip.length-1-idx;
+      cells.push({d, label:names[pos]||'big!', worth:(+d)*Math.pow(10,pos), dec:false});
+    });
+    if(raw.includes('.')){
+      cells.push({point:true});
+      dp.split('').slice(0,3).forEach((d,idx)=>{
+        cells.push({d,label:dnames[idx],worth:(+d)/Math.pow(10,idx+1),dec:true});
+      });
+    }
+    document.getElementById('pvGrid').innerHTML =
+      '<table class="pv-table"><tr>'+cells.map(c=>c.point?'<th></th>':`<th>${c.label}</th>`).join('')+'</tr><tr>'+
+      cells.map((c,i)=>c.point
+        ? '<td style="width:22px;text-align:center;font-size:34px;color:#E04E5C">•</td>'
+        : `<td class="pv-cell" data-i="${i}" style="${c.dec?'background:#FFE3E6;border-color:#E04E5C':''}">
+             <div class="pv-digit">${c.d}</div><div class="pv-worth">${c.dec?c.label:c.label}</div></td>`).join('')+
+      '</tr></table>';
+    document.querySelectorAll('#pvGrid .pv-cell').forEach(td=>{
+      td.onclick=()=>{
+        document.querySelectorAll('#pvGrid .pv-cell').forEach(x=>x.classList.remove('sel'));
+        td.classList.add('sel');
+        const c=cells[+td.dataset.i];
+        const w = c.worth<1 ? c.worth.toString() : c.worth.toLocaleString('en-US');
+        document.getElementById('pvOut').innerHTML =
+          `This <b>${c.d}</b> sits in the <b>${c.label}</b> column, so it is worth <b style="color:#E04E5C">${w}</b>.` +
+          (c.d==='0' ? ' <span style="font-size:15px">A zero here is still doing a job — it holds the column open.</span>' : '');
+      };
+    });
+  }
+  document.getElementById('pvIn').oninput=draw;
+  host.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{
+    document.getElementById('pvIn').value = b.dataset.pv==='3.masked' ? '3.47' : b.dataset.pv; draw();
+  });
+  draw();
+})();
+
+/* ============================================================
+   TOOL 1 — subtraction exchange stepper
+   ============================================================ */
+(function(){
+  const host=document.getElementById('toolSub');
+  host.innerHTML=`<div class="controls">
+      <input type="number" id="sA" value="325" style="width:120px">
+      <span style="font-family:Fredoka;font-size:26px">−</span>
+      <input type="number" id="sB" value="147" style="width:120px">
+      <button class="btn small" id="sGo">Start</button>
+      <button class="btn small teal" id="sNext">Next step ▶</button>
+      <button class="btn small ghost" id="sRand">Random</button>
+    </div>
+    <div id="sBoard" style="display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start">
+      <div class="colsum" id="sCols" style="min-width:210px"></div>
+      <div style="flex:1;min-width:250px" id="sSteps"></div>
+    </div>`;
+  let top=[],bot=[],res=[],orig=[],col=0,done=false;
+  function start(){
+    let a=Math.abs(+document.getElementById('sA').value||0), b=Math.abs(+document.getElementById('sB').value||0);
+    if(b>a){const t=a;a=b;b=t;document.getElementById('sA').value=a;document.getElementById('sB').value=b;}
+    const len=String(a).length;
+    top=String(a).padStart(len,'0').split('').map(Number);
+    bot=String(b).padStart(len,'0').split('').map(Number);
+    res=new Array(len).fill(null); orig=top.slice();
+    col=len-1; done=false;
+    document.getElementById('sSteps').innerHTML='<div class="step-line">Start at the <b>ones</b> column, on the right. Press <b>Next step</b>.</div>';
+    paint();
+  }
+  function paint(){
+    const W=56;
+    const cell=(v,colour)=>`<span style="display:inline-block;width:${W}px;text-align:center;${colour?'color:'+colour:''}">${v===null||v===''?'&nbsp;':v}</span>`;
+    const above=(v,i)=>`<span style="display:inline-block;width:${W}px;text-align:center;font-size:17px;color:#E04E5C">${(v!==orig[i])?v:'&nbsp;'}</span>`;
+    const main=(v,i)=>`<span style="display:inline-block;width:${W}px;text-align:center;${(top[i]!==orig[i])?'color:#B9B2A4;text-decoration:line-through':''}">${v}</span>`;
+    document.getElementById('sCols').innerHTML=
+      `<div style="font-family:Fredoka;font-size:32px;text-align:left;line-height:1.25">
+         <div style="height:24px;margin-left:${W}px">${top.map(above).join('')}</div>
+         <div style="margin-left:${W}px">${orig.map(main).join('')}</div>
+         <div><span style="display:inline-block;width:${W}px;text-align:center">&#8722;</span>${bot.map(v=>cell(v)).join('')}</div>
+         <div style="border-bottom:4px solid #141B34;margin:5px 0"></div>
+         <div style="margin-left:${W}px">${res.map(v=>cell(v,'#0F9B8E')).join('')}</div>
+       </div>`;
+  }
+  function step(){
+    if(done||col<0) return;
+    const names=['ones','tens','hundreds','thousands','ten thousands'];
+    const pos=top.length-1-col;
+    let line='';
+    if(top[col]<bot[col]){
+      let j=col-1;
+      while(j>=0 && top[j]===0){ top[j]=9; j--; }
+      if(j>=0){ top[j]-=1; }
+      top[col]+=10;
+      line=`<div class="step-line"><b>${names[pos]}:</b> can't do ${top[col]-10} − ${bot[col]}, so exchange 1 from the next column. Now it's <b>${top[col]} − ${bot[col]} = ${top[col]-bot[col]}</b>.</div>`;
+    } else {
+      line=`<div class="step-line"><b>${names[pos]}:</b> ${top[col]} − ${bot[col]} = <b>${top[col]-bot[col]}</b>. No exchange needed.</div>`;
+    }
+    res[col]=top[col]-bot[col];
+    document.getElementById('sSteps').insertAdjacentHTML('beforeend',line);
+    col--; paint();
+    if(col<0){
+      done=true;
+      const ans=+res.join(''), b=+document.getElementById('sB').value;
+      document.getElementById('sSteps').insertAdjacentHTML('beforeend',
+        `<div class="step-line" style="border-color:#FF9E1B;background:#FFF3D6"><b>Check:</b> ${ans} + ${b} = ${ans+b} ✔ — back to where we started.</div>`);
+    }
+  }
+  document.getElementById('sGo').onclick=start;
+  document.getElementById('sNext').onclick=step;
+  document.getElementById('sRand').onclick=()=>{
+    const a=Math.floor(Math.random()*700)+300, b=Math.floor(Math.random()*280)+120;
+    document.getElementById('sA').value=a; document.getElementById('sB').value=b; start();
+  };
+  start();
+})();
+
+/* ============================================================
+   TOOL 2 — area model multiplication
+   ============================================================ */
+(function(){
+  const host=document.getElementById('toolMul');
+  host.innerHTML=`<div class="controls">
+      <label style="font-family:Fredoka">2-digit number</label>
+      <input type="range" id="mA" min="11" max="99" value="48">
+      <b id="mAv" style="font-family:Fredoka;font-size:24px">48</b>
+      <span style="font-family:Fredoka;font-size:24px">×</span>
+      <input type="range" id="mB" min="2" max="9" value="6">
+      <b id="mBv" style="font-family:Fredoka;font-size:24px">6</b>
+      <button class="btn small teal" id="mReveal">Reveal the total</button>
+    </div>
+    <div id="mBox"></div>`;
+  function draw(reveal){
+    const a=+document.getElementById('mA').value, b=+document.getElementById('mB').value;
+    document.getElementById('mAv').textContent=a; document.getElementById('mBv').textContent=b;
+    const tens=Math.floor(a/10)*10, ones=a%10;
+    const wT=Math.round(300*tens/a), wO=300-wT;
+    document.getElementById('mBox').innerHTML=`
+      <div class="stage" style="justify-content:flex-start">
+      <svg viewBox="0 0 520 200" style="max-width:100%">
+        <g font-family="Fredoka,sans-serif">
+          <rect x="40" y="45" width="${wT}" height="105" fill="#FFE7C2" stroke="#141B34" stroke-width="3"/>
+          <rect x="${40+wT}" y="45" width="${wO}" height="105" fill="#FFD08A" stroke="#141B34" stroke-width="3"/>
+          <text x="${40+wT/2}" y="35" font-size="16" text-anchor="middle">${tens}</text>
+          <text x="${40+wT+wO/2}" y="35" font-size="16" text-anchor="middle">${ones}</text>
+          <text x="24" y="102" font-size="18" text-anchor="middle">${b}</text>
+          <text x="${40+wT/2}" y="105" font-size="22" text-anchor="middle">${tens*b}</text>
+          <text x="${40+wT+wO/2}" y="105" font-size="${wO<60?14:20}" text-anchor="middle">${ones*b}</text>
+          <text x="370" y="72" font-size="16" fill="#2C3663">${tens*b} + ${ones*b}</text>
+          <text x="370" y="112" font-size="28" fill="${reveal?'#E04E5C':'#C9C2B4'}">= ${reveal?a*b:'? ? ?'}</text>
+          <text x="40" y="185" font-size="14" fill="#2C3663">Column method: ${ones} × ${b} = ${ones*b} → write ${(ones*b)%10}, carry ${Math.floor(ones*b/10)} · then ${tens/10} × ${b} = ${(tens/10)*b}, + ${Math.floor(ones*b/10)} = ${(tens/10)*b+Math.floor(ones*b/10)}</text>
+        </g>
+      </svg></div>`;
+  }
+  document.getElementById('mA').oninput=()=>draw(false);
+  document.getElementById('mB').oninput=()=>draw(false);
+  document.getElementById('mReveal').onclick=()=>draw(true);
+  draw(false);
+})();
+
+/* ============================================================
+   TOOL 3 — short division stepper
+   ============================================================ */
+(function(){
+  const host=document.getElementById('toolDiv');
+  host.innerHTML=`<div class="controls">
+      <input type="number" id="dA" value="432" style="width:120px">
+      <span style="font-family:Fredoka;font-size:24px">÷</span>
+      <input type="number" id="dB" value="8" style="width:80px">
+      <button class="btn small" id="dGo">Start</button>
+      <button class="btn small teal" id="dNext">Next step ▶</button>
+    </div>
+    <div style="display:flex;gap:26px;flex-wrap:wrap"><div id="dCols" style="min-width:230px"></div><div style="flex:1;min-width:250px" id="dSteps"></div></div>`;
+  let digits=[],div=1,quo=[],rem=[],idx=0,carry=0,done=false;
+  function start(){
+    const a=Math.abs(+document.getElementById('dA').value||0);
+    div=Math.abs(+document.getElementById('dB').value||1)||1;
+    digits=String(a).split('').map(Number);
+    quo=new Array(digits.length).fill(null); rem=new Array(digits.length).fill('');
+    idx=0; carry=0; done=false;
+    document.getElementById('dSteps').innerHTML='<div class="step-line">Work from the <b>left</b> this time. Press <b>Next step</b>.</div>';
+    paint();
+  }
+  function paint(){
+    const cells=digits.map((d,i)=>`<span style="position:relative;display:inline-block;width:46px;text-align:center">
+        <span style="position:absolute;top:-16px;left:2px;font-size:15px;color:#E04E5C">${rem[i]!==''?rem[i]:''}</span>${d}</span>`).join('');
+    const qcells=quo.map(q=>`<span style="display:inline-block;width:46px;text-align:center;color:#0F9B8E">${q===null?'&nbsp;':q}</span>`).join('');
+    document.getElementById('dCols').innerHTML=`
+      <div style="font-family:Fredoka;font-size:30px">
+        <div style="margin-left:46px">${qcells}</div>
+        <div style="border-top:3px solid #141B34;border-left:3px solid #141B34;border-radius:14px 0 0 0;padding:4px 0 0 8px;display:inline-block">
+          <span style="margin-left:-46px">${div}</span>${cells}
+        </div>
+      </div>`;
+  }
+  function step(){
+    if(done||idx>=digits.length) return;
+    const cur=carry*10+digits[idx];
+    const q=Math.floor(cur/div), r=cur%div;
+    quo[idx]=q;
+    if(idx+1<digits.length) rem[idx+1]=r>0?r:'';
+    document.getElementById('dSteps').insertAdjacentHTML('beforeend',
+      `<div class="step-line">${cur} ÷ ${div} = <b>${q}</b>${r?` remainder <b style="color:#E04E5C">${r}</b> — that ${r} travels to the next column`:' exactly'}.</div>`);
+    carry=r; idx++; paint();
+    if(idx>=digits.length){
+      done=true;
+      const ans=+quo.join('');
+      document.getElementById('dSteps').insertAdjacentHTML('beforeend',
+        `<div class="step-line" style="border-color:#FF9E1B;background:#FFF3D6"><b>Answer:</b> ${ans}${carry?` remainder ${carry}`:''}. <b>Check:</b> ${ans} × ${div} = ${ans*div}${carry?` + ${carry} = ${ans*div+carry}`:''} ✔</div>`);
+    }
+  }
+  document.getElementById('dGo').onclick=start;
+  document.getElementById('dNext').onclick=step;
+  start();
+})();
+
+/* ============================================================
+   TOOL 4 — fraction comparer
+   ============================================================ */
+(function(){
+  const host=document.getElementById('toolFrac');
+  host.innerHTML=`<div class="threecol">
+      <div>
+        <div class="tagline">Fraction A</div>
+        <div class="controls" style="gap:6px"><input type="range" id="n1" min="1" max="12" value="3"><b id="n1v" style="font-family:Fredoka">3</b></div>
+        <div class="controls" style="gap:6px"><input type="range" id="d1" min="2" max="12" value="4"><b id="d1v" style="font-family:Fredoka">4</b></div>
+      </div>
+      <div>
+        <div class="tagline">Fraction B</div>
+        <div class="controls" style="gap:6px"><input type="range" id="n2" min="1" max="12" value="4"><b id="n2v" style="font-family:Fredoka">4</b></div>
+        <div class="controls" style="gap:6px"><input type="range" id="d2" min="2" max="12" value="8"><b id="d2v" style="font-family:Fredoka">8</b></div>
+      </div>
+      <div>
+        <div class="tagline">Quick set-ups</div>
+        <button class="btn small ghost" data-f="3,4,6,8">¾ vs 6/8</button>
+        <button class="btn small ghost" data-f="3,4,4,8" style="margin-top:6px">¾ vs 4/8</button>
+        <button class="btn small ghost" data-f="2,3,5,10" style="margin-top:6px">2/3 vs 5/10</button>
+      </div>
+    </div>
+    <div id="fOut" style="margin-top:12px"></div>`;
+  const g=(a,b)=>b?g(b,a%b):a;
+  function bar(n,d,cls){
+    let s='<div class="fbar">';
+    for(let i=0;i<d;i++) s+=`<div class="fseg${i<n?' '+cls:''}"></div>`;
+    return s+'</div>';
+  }
+  function draw(){
+    const n1=+n1El.value,d1=+d1El.value,n2=+n2El.value,d2=+d2El.value;
+    ['n1','d1','n2','d2'].forEach(k=>document.getElementById(k+'v').textContent=document.getElementById(k).value);
+    const v1=n1/d1, v2=n2/d2;
+    const cd=d1*d2/g(d1,d2);
+    let verdict, colour;
+    if(Math.abs(v1-v2)<1e-9){verdict=`${n1}/${d1} and ${n2}/${d2} are <b>equivalent</b> — same picture, different cuts.`;colour='#4CAF50';}
+    else if(v1>v2){verdict=`<b>${n1}/${d1} is greater.</b>`;colour='#6C5CE7';}
+    else {verdict=`<b>${n2}/${d2} is greater.</b>`;colour='#0F9B8E';}
+    const half=x=>x>0.5?'more than a half':x<0.5?'less than a half':'exactly a half';
+    const fam=[2,3,4].map(m=>`${n1*m}/${d1*m}`).join(' = ');
+    document.getElementById('fOut').innerHTML=`
+      <div class="flabel">${n1}/${d1} <span style="font-size:14px;color:#2C3663">— ${half(v1)}</span></div>${bar(n1>d1?d1:n1,d1,'on')}
+      <div class="flabel" style="margin-top:14px">${n2}/${d2} <span style="font-size:14px;color:#2C3663">— ${half(v2)}</span></div>${bar(n2>d2?d2:n2,d2,'on2')}
+      <div class="pv-readout" style="border-color:${colour}">${verdict}<br>
+        <span style="font-size:15px">Same bottom number: ${n1}/${d1} = ${n1*cd/d1}/${cd} and ${n2}/${d2} = ${n2*cd/d2}/${cd}.</span><br>
+        <span style="font-size:15px">Equivalent family of ${n1}/${d1}: ${n1}/${d1} = ${fam}</span></div>`;
+  }
+  const n1El=document.getElementById('n1'),d1El=document.getElementById('d1'),n2El=document.getElementById('n2'),d2El=document.getElementById('d2');
+  [n1El,d1El,n2El,d2El].forEach(s=>s.oninput=draw);
+  host.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{
+    const [a,c,d,e]=b.dataset.f.split(',');
+    n1El.value=a;d1El.value=c;n2El.value=d;d2El.value=e;draw();
+  });
+  draw();
+})();
+
+/* ============================================================
+   TOOL 5 — decimal comparer
+   ============================================================ */
+(function(){
+  const host=document.getElementById('toolDec');
+  host.innerHTML=`<div class="controls">
+      <input type="text" class="big" id="x1" value="0.54" style="width:120px">
+      <span style="font-family:Fredoka;font-size:24px">vs</span>
+      <input type="text" class="big" id="x2" value="0.504" style="width:120px">
+      <button class="btn small ghost" data-d="0.45,0.405">0.45 vs 0.405</button>
+      <button class="btn small ghost" data-d="0.3,0.03">0.3 vs 0.03</button>
+    </div><div id="decOut"></div>`;
+  function grid(v){
+    const filled=Math.round(Math.min(v,1)*100);
+    let s='<div class="hgrid">';
+    for(let i=0;i<100;i++) s+=`<div class="hcell${i<filled?' on':''}"></div>`;
+    return s+'</div>';
+  }
+  function row(v){
+    const s=v.toFixed(3).split('');
+    const cols=[['ones',s[0]],['tenths',s[2]],['hundredths',s[3]],['thousandths',s[4]]];
+    return `<table class="pv-table" style="width:auto"><tr>${cols.map(c=>`<th>${c[0]}</th>`).join('')}</tr>
+      <tr>${cols.map((c,i)=>`<td class="pv-cell" style="width:74px;${i===0?'':'background:#FFE3E6;border-color:#E04E5C'}"><div class="pv-digit">${c[1]}</div></td>`).join('')}</tr></table>`;
+  }
+  function draw(){
+    const a=parseFloat(document.getElementById('x1').value)||0;
+    const b=parseFloat(document.getElementById('x2').value)||0;
+    const win = a>b ? `<b style="color:#E04E5C">${a}</b> is larger` : b>a ? `<b style="color:#E04E5C">${b}</b> is larger` : 'They are <b>equal</b>';
+    document.getElementById('decOut').innerHTML=`
+      <div class="twocol">
+        <div><div class="flabel">${a}</div>${row(a)}<div style="margin-top:8px">${grid(a)}</div>
+          <div style="font-size:14px;margin-top:6px">= ${Math.round(a*1000)} thousandths</div></div>
+        <div><div class="flabel">${b}</div>${row(b)}<div style="margin-top:8px">${grid(b)}</div>
+          <div style="font-size:14px;margin-top:6px">= ${Math.round(b*1000)} thousandths</div></div>
+      </div>
+      <div class="pv-readout">${win}. Pad both to the same length — ${a.toFixed(3)} vs ${b.toFixed(3)} — then compare column by column, starting at the tenths.
+        <br><span style="font-size:15px">Digit count never decides the winner. Column value does.</span></div>`;
+  }
+  document.getElementById('x1').oninput=draw; document.getElementById('x2').oninput=draw;
+  host.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{
+    const [p,q]=b.dataset.d.split(','); document.getElementById('x1').value=p; document.getElementById('x2').value=q; draw();
+  });
+  draw();
+})();
+
+/* ============================================================
+   TOOL 6 — elapsed time jumper
+   ============================================================ */
+(function(){
+  const host=document.getElementById('toolTime');
+  host.innerHTML=`<div class="controls">
+      <label style="font-family:Fredoka">Start</label>
+      <input type="number" id="th" min="1" max="12" value="2" style="width:70px">:
+      <input type="number" id="tm" min="0" max="59" value="35" style="width:70px">
+      <select id="tap"><option>p.m.</option><option>a.m.</option></select>
+      <label style="font-family:Fredoka;margin-left:10px">Lasts</label>
+      <input type="number" id="dh" min="0" max="9" value="1" style="width:70px">h
+      <input type="number" id="dm" min="0" max="59" value="40" style="width:70px">min
+      <button class="btn small teal" id="tGo">Work it out</button>
+    </div><div id="tOut"></div>`;
+  const two=n=>String(n).padStart(2,'0');
+  function draw(){
+    let h=+th.value, m=+tm.value, ap=tap.value, DH=+dh.value, DM=+dm.value;
+    let h24=(h%12)+(ap==='p.m.'?12:0);
+    const startMin=h24*60+m;
+    const toHour=(60-m)%60;
+    const steps=[];
+    let cur=startMin, used=0;
+    if(DH>0){ cur+=DH*60; used+=DH*60; steps.push([`+ ${DH} hour${DH>1?'s':''}`, cur, '#0F9B8E']); }
+    if(DM>0){
+      if(toHour>0 && DM>=toHour){ cur+=toHour; used+=toHour; steps.push([`+ ${toHour} min → up to the o'clock`, cur, '#E04E5C']);
+        const left=DM-toHour; if(left>0){ cur+=left; used+=left; steps.push([`+ ${left} min`, cur, '#E04E5C']); } }
+      else { cur+=DM; used+=DM; steps.push([`+ ${DM} min`, cur, '#E04E5C']); }
+    }
+    const fmt=t=>{ t=((t%1440)+1440)%1440; const H=Math.floor(t/60), M=t%60;
+      const suff=H<12?'a.m.':'p.m.'; let hh=H%12; if(hh===0)hh=12; return `${hh}:${two(M)} ${suff}`; };
+    const totalMin=m+DM;
+    document.getElementById('tOut').innerHTML=`
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px">
+        <div class="box-right" style="background:#FFF3D6;border-color:#FF9E1B;color:#7A4E00">Start<br><b style="font-size:22px">${fmt(startMin)}</b></div>
+        ${steps.map(s=>`<div class="arrow">→</div><div class="box-right" style="border-color:${s[2]}"><span style="font-size:13px">${s[0]}</span><br><b style="font-size:20px">${fmt(s[1])}</b></div>`).join('')}
+      </div>
+      <div class="pv-readout" style="margin-top:14px">
+        Finish time: <b style="font-size:24px;color:#E04E5C">${fmt(cur)}</b><br>
+        <span style="font-size:15px">Minutes used: ${steps.filter(s=>s[0].indexOf('min')>-1).map(s=>(s[0].match(/[0-9]+/)||['0'])[0]).join(' + ')||'0'} = ${DM} ✔</span><br>
+        <span style="font-size:15px">Straight method: ${m} + ${DM} = ${totalMin} min${totalMin>=60?` — and ${totalMin} − 60 = ${totalMin-60}, so roll one hour forward. <b>Sixty, not a hundred.</b>`:''}</span>
+      </div>`;
+  }
+  const th=document.getElementById('th'),tm=document.getElementById('tm'),tap=document.getElementById('tap'),dh=document.getElementById('dh'),dm=document.getElementById('dm');
+  document.getElementById('tGo').onclick=draw;
+  [th,tm,dh,dm,tap].forEach(x=>x.onchange=draw);
+  draw();
+})();
+
+/* ============================================================
+   TOOL 7 — perimeter vs area grid
+   ============================================================ */
+(function(){
+  const host=document.getElementById('toolShape');
+  host.innerHTML=`<div class="controls">
+      <label style="font-family:Fredoka">Length</label><input type="range" id="gL" min="2" max="12" value="9"><b id="gLv" style="font-family:Fredoka;font-size:22px">9</b>
+      <label style="font-family:Fredoka;margin-left:10px">Width</label><input type="range" id="gW" min="2" max="9" value="6"><b id="gWv" style="font-family:Fredoka;font-size:22px">6</b>
+      <button class="btn small teal" id="gMode">Switch to: fence</button>
+    </div>
+    <div id="gOut" style="display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start"></div>`;
+  let mode='tiles';
+  function draw(){
+    const L=+gL.value, W=+gW.value;
+    gLv.textContent=L; gWv.textContent=W;
+    let cells='';
+    for(let r=0;r<W;r++) for(let c=0;c<L;c++){
+      const edge = (r===0||r===W-1||c===0||c===L-1);
+      const style = mode==='tiles' ? 'background:#FFD79B' : (edge?'background:#9FE3DC':'background:#fff');
+      cells+=`<div class="sq" style="${style}"></div>`;
+    }
+    const per=2*(L+W), area=L*W;
+    document.getElementById('gOut').innerHTML=`
+      <div>
+        <div class="shapegrid" style="grid-template-columns:repeat(${L},34px);${mode==='fence'?'border-color:#0F9B8E;border-width:7px':''}">${cells}</div>
+        <div style="text-align:center;font-family:Fredoka;margin-top:6px">${L} cm × ${W} cm</div>
+      </div>
+      <div style="flex:1;min-width:250px">
+        <span class="modeflag" style="background:${mode==='tiles'?'#FFD79B':'#9FE3DC'};border:2px solid #141B34">
+          ${mode==='tiles'?'🧱 Counting the tiles inside':'🚧 Walking the fence around'}</span>
+        <div class="pv-readout" style="margin-top:12px">
+          ${mode==='tiles'
+            ? `<b>Area</b> = rows × columns = ${W} × ${L} = <b style="color:#B45309">${area} cm²</b><br>
+               <span style="font-size:15px">There are ${W} rows with ${L} squares in each. Counting one by one gives the same ${area}.</span>`
+            : `<b>Perimeter</b> = ${L} + ${W} + ${L} + ${W} = <b style="color:#0F9B8E">${per} cm</b><br>
+               <span style="font-size:15px">Or 2 × (${L} + ${W}) = 2 × ${L+W} = ${per} cm. All <b>four</b> sides.</span>`}
+        </div>
+        <div style="font-size:15px;margin-top:10px;color:#2C3663">The other one for this rectangle is
+          ${mode==='tiles'?`perimeter = ${per} cm`:`area = ${area} cm²`} — notice they are <b>different numbers</b> and different units.</div>
+      </div>`;
+  }
+  const gL=document.getElementById('gL'),gW=document.getElementById('gW'),gLv=document.getElementById('gLv'),gWv=document.getElementById('gWv');
+  gL.oninput=draw; gW.oninput=draw;
+  document.getElementById('gMode').onclick=e=>{
+    mode = mode==='tiles' ? 'fence':'tiles';
+    e.target.textContent = 'Switch to: ' + (mode==='tiles'?'fence':'tiles');
+    draw();
+  };
+  draw();
+})();
+
+/* ============================================================
+   TOOL 8 — condition sieve
+   ============================================================ */
+(function(){
+  const host=document.getElementById('toolReason');
+  const conds=[
+    {id:'even', label:'is even', fn:n=>n%2===0},
+    {id:'gt40', label:'greater than 40', fn:n=>n>40},
+    {id:'lt50', label:'less than 50', fn:n=>n<50},
+    {id:'m6', label:'multiple of 6', fn:n=>n%6===0},
+    {id:'m3', label:'multiple of 3', fn:n=>n%3===0},
+    {id:'sq', label:'is a square number', fn:n=>Number.isInteger(Math.sqrt(n))}
+  ];
+  host.innerHTML=`<div class="controls" id="rBtns">${conds.map(c=>
+      `<button class="btn small ghost" data-c="${c.id}">${c.label}</button>`).join('')}
+      <button class="btn small" id="rClear">Clear all</button></div>
+    <div id="rGrid" style="display:grid;grid-template-columns:repeat(10,1fr);gap:5px;max-width:560px"></div>
+    <div class="pv-readout" id="rOut"></div>`;
+  const on=new Set(['even','gt40','lt50','m6']);
+  function draw(){
+    host.querySelectorAll('[data-c]').forEach(b=>{
+      const active=on.has(b.dataset.c);
+      b.style.background = active ? '#6C5CE7' : '#fff';
+      b.style.color = active ? '#fff' : '#141B34';
+    });
+    const active=conds.filter(c=>on.has(c.id));
+    const survivors=[];
+    let cells='';
+    for(let n=1;n<=100;n++){
+      const pass=active.every(c=>c.fn(n));
+      if(pass) survivors.push(n);
+      cells+=`<div style="text-align:center;font-family:Fredoka;font-size:14px;padding:6px 0;border-radius:8px;border:2px solid ${pass?'#141B34':'#EDE7DC'};background:${pass?'#FFD79B':'#fff'};color:${pass?'#141B34':'#C4BCAE'}">${n}</div>`;
+    }
+    document.getElementById('rGrid').innerHTML=cells;
+    document.getElementById('rOut').innerHTML= active.length===0
+      ? 'Turn some conditions on. Every number survives when nothing is being tested.'
+      : `Conditions: <b>${active.map(c=>c.label).join(' + ')}</b><br>
+         Survivors: <b style="color:#E04E5C;font-size:22px">${survivors.length?survivors.join(', '):'none'}</b>
+         <br><span style="font-size:15px">${survivors.length>1?'More than one number survives — a well-written question would add one more clue, such as "the smallest".':survivors.length===1?'Exactly one survivor. That is what a good puzzle looks like.':'No number can satisfy all of these at once.'}</span>`;
+  }
+  host.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{
+    on.has(b.dataset.c) ? on.delete(b.dataset.c) : on.add(b.dataset.c); draw();
+  });
+  document.getElementById('rClear').onclick=()=>{on.clear();draw();};
+  draw();
+})();
+
+showUnit(0);
+</script>
+</body>
+</html>
